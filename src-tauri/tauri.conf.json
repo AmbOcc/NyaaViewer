@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Nyaa Viewer",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "identifier": "dev.nyaaviewer.desktop",
   "build": {
     "beforeDevCommand": "npm run dev:frontend",
