@@ -153,9 +153,9 @@ fn validated_library_video(inner: &Inner, file_path: &str) -> Result<PathBuf, St
     Ok(target)
 }
 
-fn timestamp_for(path: &Path) -> u64 {
-    fs::metadata(path)
-        .ok()
+fn timestamp_from_metadata(metadata: Option<fs::Metadata>) -> u64 {
+    metadata
+        .as_ref()
         .and_then(|metadata| metadata.created().or_else(|_| metadata.modified()).ok())
         .and_then(|time| time.duration_since(UNIX_EPOCH).ok())
         .map(|duration| duration.as_millis().min(u64::MAX as u128) as u64)
@@ -171,13 +171,15 @@ fn get_videos_recursively(root: &Path) -> Vec<VideoFile> {
     WalkDir::new(root)
         .follow_links(false)
         .into_iter()
-        .filter_map(Result::ok)
-        .filter(|entry| entry.file_type().is_file() && is_video(entry.path()))
         .filter_map(|entry| {
+            let entry = entry.ok()?;
+            if !entry.file_type().is_file() || !is_video(entry.path()) {
+                return None;
+            }
             Some(VideoFile {
                 file_name: entry.file_name().to_string_lossy().to_string(),
                 full_path: entry.path().to_path_buf(),
-                added_timestamp: timestamp_for(entry.path()),
+                added_timestamp: timestamp_from_metadata(entry.metadata().ok()),
             })
         })
         .collect()
@@ -429,7 +431,13 @@ async fn get_cached_cover(inner: &Inner, title: &str, folder_title: &str, genera
     if let Ok(bytes) = fs::read(&cache_file) {
         return Some(format!("data:image/jpeg;base64,{}", BASE64.encode(bytes)));
     }
-    let client = Client::builder().timeout(Duration::from_secs(12)).build().ok()?;
+    static CLIENT: OnceLock<Client> = OnceLock::new();
+    let client = CLIENT.get_or_init(|| {
+        Client::builder()
+            .timeout(Duration::from_secs(12))
+            .build()
+            .expect("default artwork HTTP client should initialize")
+    });
     let mut cover_url = None::<String>;
     for candidate in cover_candidates(title, folder_title) {
         let response = match client
@@ -477,16 +485,11 @@ async fn scan_directory(app: AppHandle, inner: Arc<Inner>, root: PathBuf) -> Res
     let generation = inner.scan_generation.fetch_add(1, Ordering::SeqCst) + 1;
     let shows = scan_files(&root);
     let semaphore = Arc::new(tokio::sync::Semaphore::new(3));
-    for show in shows.clone() {
-        let permit_source = semaphore.clone();
-        let shared = inner.clone();
-        let app = app.clone();
-        let root = root.clone();
-        tauri::async_runtime::spawn(async move {
-            let Ok(_permit) = permit_source.acquire_owned().await else { return };
-            if shared.scan_generation.load(Ordering::SeqCst) != generation {
-                return;
-            }
+    // Keep only the data needed by background artwork work. Cloning the full
+    // Show vector here also duplicated every episode/path during startup scans.
+    let cover_requests = shows
+        .iter()
+        .map(|show| {
             let folder = show
                 .episodes
                 .first()
@@ -495,9 +498,21 @@ async fn scan_directory(app: AppHandle, inner: Arc<Inner>, root: PathBuf) -> Res
                 .unwrap_or_else(|| root.file_name().unwrap_or_default())
                 .to_string_lossy()
                 .to_string();
-            if let Some(cover) = get_cached_cover(&shared, &show.title, &folder, generation).await {
+            (show.series_id.clone(), show.title.clone(), folder)
+        })
+        .collect::<Vec<_>>();
+    for (series_id, title, folder) in cover_requests {
+        let permit_source = semaphore.clone();
+        let shared = inner.clone();
+        let app = app.clone();
+        tauri::async_runtime::spawn(async move {
+            let Ok(_permit) = permit_source.acquire_owned().await else { return };
+            if shared.scan_generation.load(Ordering::SeqCst) != generation {
+                return;
+            }
+            if let Some(cover) = get_cached_cover(&shared, &title, &folder, generation).await {
                 if shared.scan_generation.load(Ordering::SeqCst) == generation {
-                    let _ = app.emit("cover-ready", json!({ "seriesId": show.series_id, "title": show.title, "cover": cover }));
+                    let _ = app.emit("cover-ready", json!({ "seriesId": series_id, "title": title, "cover": cover }));
                 }
             }
         });
