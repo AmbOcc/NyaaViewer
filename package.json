@@ -1,7 +1,7 @@
 {
   "name": "nyaa-viewer-rust",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Rust and Tauri port of Nyaa Viewer",
   "scripts": {
     "tauri": "tauri",
