@@ -24,17 +24,20 @@
     },
     savePreferences: preferences => invoke('save_preferences', { preferences }),
     confirmDeleteEpisodes: paths => tauri.dialog.confirm(
-      `${paths.length === 1 ? `Move “${paths[0].split(/[\\/]/).pop()}” to the Trash?` : `Move ${paths.length} episodes to the Trash?`}\n\nThe video files will be moved to the system Trash.`,
-      { title: 'Move to Trash', kind: 'warning', okLabel: 'Move to Trash', cancelLabel: 'Cancel' }
+      `${paths.length === 1 ? `Move “${paths[0].split(/[\\/]/).pop()}” to the Recycle Bin?` : `Move ${paths.length} episodes to the Recycle Bin?`}\n\nThe video files will be moved to the Recycle Bin, where they can be restored.`,
+      { title: 'Move to Recycle Bin', kind: 'warning', okLabel: 'Move to Recycle Bin', cancelLabel: 'Cancel' }
     ),
     trashItem: filePath => invoke('trash_item', { filePath }),
-    chooseAndScanDirectory: async () => {
+    chooseAndScanDirectory: async onFolderChosen => {
       const folderPath = await tauri.dialog.open({ title: 'Choose library folder', directory: true, multiple: false });
-      return folderPath ? invoke('select_directory', { folderPath }) : null;
+      if (!folderPath) return null;
+      onFolderChosen?.();
+      return invoke('select_directory', { folderPath });
     },
     getRootDirectory: () => invoke('get_root_directory'),
     rescanLibrary: () => invoke('rescan_library'),
     clearCoverCache: () => invoke('clear_cover_cache'),
+    setArtworkSearch: (title, seriesId, folderTitle, searchTerm) => invoke('set_artwork_search', { title, seriesId, folderTitle, searchTerm }),
     getPreferences: () => invoke('get_preferences'),
     getSelectedPlayerPath: () => invoke('get_player_path'),
     getPlayerLabel: () => invoke('get_player_label'),

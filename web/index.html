@@ -87,7 +87,7 @@ select option { background:#18181c; }
 .settings-content h1 { grid-column:1/-1; margin-bottom:0; }
 .setting-item { border:1px solid #ffffff18; border-radius:10px; padding:16px; display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
 .muted { color:#a5abc0; font-size:12px; }
-.context-menu,.submenu { display:none; flex-direction:column; background:#18181c; border:1px solid #ffffff25; border-radius:8px; padding:6px; min-width:145px; box-shadow:0 8px 24px #0008; z-index:20; }
+.context-menu,.submenu { display:none; flex-direction:column; row-gap:4px; background:#18181c; border:1px solid #ffffff25; border-radius:8px; padding:6px; min-width:145px; box-shadow:0 8px 24px #0008; z-index:20; }
 .context-menu { position:fixed; }
 .menu-item { position:relative; text-align:left; border:0; background:transparent; border-radius:4px; color:#ddd; padding:8px 12px; font-size:12px; white-space:nowrap; }
 .menu-item:hover,.menu-item:focus-visible,.menu-item[aria-checked=true] { background:#ffffff18; }
@@ -840,6 +840,27 @@ html[data-theme] .episode-hint > span + span::before { content:"·";margin-right
 .cover-wrapper img { object-position:center var(--art-y,50%); }
 .art-position-dialog { width:min(420px,calc(100vw - 28px));padding:16px; }
 .art-position-dialog form { gap:12px; }
+#episode-tags-dialog { width:min(640px,calc(100vw - 36px));padding:24px; }
+#episode-tags-form { gap:14px; }
+#episode-tags-title { font-size:17px; }
+#episode-tags-help { font-size:15px;line-height:1.45; }
+#episode-tags-form label { gap:6px;font-size:13px; }
+#episode-tags-form input { min-height:38px;padding:9px 12px; }
+#artwork-search-dialog { width:min(460px,calc(100vw - 36px)); }
+#artwork-search-dialog label { display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700; }
+#artwork-search-error { min-height:1.2em;color:var(--theme-danger,#f28b82);font-size:12px; }
+.episode-format-order { display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;overflow:visible;padding:2px 2px 8px;user-select:none;-webkit-user-select:none; }
+.episode-format-chip { flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px dashed color-mix(in srgb,var(--theme-edge,#8a8f98) 72%,transparent);border-radius:7px;background:color-mix(in srgb,var(--surface-raised,#252930) 72%,transparent);color:var(--theme-text,#fff);font-size:12px;font-weight:700;cursor:grab;user-select:none;touch-action:none; }
+.episode-format-chip:hover { border-style:solid;background:var(--surface-raised,#252930); }
+.episode-format-chip.episode-uploader { color:#ff9dbf; }
+.episode-format-chip.episode-series { color:#a5e3d2; }
+.episode-format-chip.episode-season { color:#c6a5ef; }
+.episode-format-chip.episode-number { color:#f5cb78; }
+.episode-format-chip.episode-extra { color:#aeb5c0;font-weight:400; }
+.episode-format-grip { display:grid;place-items:center;width:13px;height:16px;color:var(--theme-muted,#aab0b6);font-size:17px;line-height:1;cursor:grab; }
+.episode-format-chip:active,.episode-format-grip:active { cursor:grabbing; }
+.episode-format-chip.dragging { opacity:.5;border-style:solid;transform:scale(1.03); }
+.episode-format-chip:focus-visible { outline:2px solid var(--theme-edge,#8a8f98);outline-offset:2px; }
 .art-pan-preview { position:relative;width:100%;aspect-ratio:2.25/1;min-height:130px;max-height:210px;overflow:hidden;touch-action:none;cursor:grab;border:1px solid var(--theme-edge,#d7a9d4);border-radius:9px;background-color:#101216;background-image:var(--art-preview);background-repeat:no-repeat;background-size:cover;background-position:center var(--art-y,50%);box-shadow:inset 0 1px 0 #ffffff25,0 5px 16px #0008; }
 .art-pan-preview:active { cursor:grabbing; }
 .art-pan-hint { position:absolute;right:8px;bottom:7px;padding:4px 7px;border-radius:5px;background:#0009;color:#fff;font-size:11px;pointer-events:none; }
@@ -1124,10 +1145,11 @@ html[data-theme][data-app-style] .app-sidebar.is-collapsed .sidebar-sort-toggle 
 .status-quick-button:hover,.status-quick-button[aria-pressed="true"] { border-color:var(--quick-status-color)!important;background:color-mix(in srgb,var(--quick-status-color) 24%,var(--surface-panel))!important;box-shadow:0 0 10px color-mix(in srgb,var(--quick-status-color) 32%,transparent)!important; }
 .status-quick-button .portal-tab-glyph { width:18px;height:18px; }
 .status-clear-button { min-height:29px!important;margin:0 2px 2px;padding:5px 10px!important;color:color-mix(in srgb,var(--theme-text) 72%,var(--surface-line))!important;font-size:11px!important; }
-html[data-theme][data-app-style] .context-menu .status-quick-palette { display:flex!important;align-items:center!important;gap:5px!important;margin:3px 2px!important;padding:5px!important;border:1px solid color-mix(in srgb,var(--theme-edge) 30%,var(--surface-line))!important;border-radius:8px!important;background:color-mix(in srgb,var(--surface-base) 84%,var(--surface-panel))!important; }
+html[data-theme][data-app-style] .context-menu .status-quick-palette { display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;margin:3px 2px!important;padding:5px!important;border:1px solid color-mix(in srgb,var(--theme-edge) 30%,var(--surface-line))!important;border-radius:8px!important;background:color-mix(in srgb,var(--surface-base) 84%,var(--surface-panel))!important; }
 html[data-theme][data-app-style] .context-menu .status-quick-button { display:grid!important;place-items:center!important;width:34px!important;min-width:34px!important;height:32px!important;min-height:32px!important;padding:0!important;border:1px solid color-mix(in srgb,var(--quick-status-color) 42%,var(--surface-line))!important;border-radius:6px!important;background:color-mix(in srgb,var(--quick-status-color) 12%,var(--surface-panel))!important;color:var(--quick-status-color)!important;box-shadow:none!important; }
+html[data-theme][data-app-style] .context-menu .status-quick-button { display:flex!important;align-items:center!important;justify-content:center!important;line-height:0!important;transform:none!important; }
 html[data-theme][data-app-style] .context-menu .status-quick-button:hover,html[data-theme][data-app-style] .context-menu .status-quick-button[aria-pressed="true"] { border-color:var(--quick-status-color)!important;background:color-mix(in srgb,var(--quick-status-color) 24%,var(--surface-panel))!important;box-shadow:0 0 10px color-mix(in srgb,var(--quick-status-color) 32%,transparent)!important; }
-html[data-theme][data-app-style] .context-menu .status-quick-button .portal-tab-glyph { width:18px!important;height:18px!important; }
+html[data-theme][data-app-style] .context-menu .status-quick-button .portal-tab-glyph { display:block!important;width:18px!important;height:18px!important;margin:0!important;flex:none!important;transform:none!important; }
 @media(max-width:760px) { .app-sidebar { padding-left:7px;padding-right:7px; } .view { padding:14px; } }
 /* Installer-style title strip: exactly two horizontal theme colors, with contrast that inverts across the gradient. */
 html[data-theme][data-app-style] .titlebar { background-color:var(--title-start)!important;background-image:linear-gradient(90deg,var(--title-start) 0%,var(--title-end) 58%,var(--title-start) 100%)!important;background-repeat:no-repeat!important;background-size:min(520px,52vw) 100%!important;border-color:var(--surface-line)!important; }
@@ -1194,6 +1216,10 @@ html:not([data-theme]) .episode-row.selected {
       <div class="setting-item"><strong>Resolution fetch</strong><span class="muted">Changing this clears and rebuilds the current library using the selected cover size. Extra Large uses more local cache space.</span>
         <div class="resolution-controls"><select id="cover-resolution-select"><option value="large">Large</option><option value="extraLarge">Extra Large</option></select> <button id="rebuild-artwork-btn" type="button">Rebuild artwork</button></div>
       </div>
+      <div class="setting-item"><strong>File formatting</strong><span class="muted">Grab the dotted handle and drag left or right. Use the arrow keys after focusing an item.</span>
+        <div class="episode-format-order" id="episode-format-order" role="list" aria-label="Episode detail order"></div>
+        <button type="button" id="reset-episode-format">Reset order</button>
+      </div>
       <div class="setting-item"><strong>Choose Player</strong>
         <span class="muted">Choose any player that can read .mkv files. With no app-specific choice, videos use whatever Windows is using to open .mkv files.</span>
         <span class="muted" id="player-path-label">Windows default: player</span>
@@ -1255,6 +1281,14 @@ html:not([data-theme]) .episode-row.selected {
   <input type="text" id="series-rename-input" required maxlength="120" autocomplete="off">
   <div><button type="button" id="cancel-series-rename">Cancel</button> <button type="submit">Save name</button></div>
 </form></dialog>
+<dialog id="artwork-search-dialog"><form id="artwork-search-form">
+  <strong>Correct artwork match</strong>
+  <span class="muted">Enter the series title AniList should search. This changes artwork only; your library name and video files stay the same.</span>
+  <label for="artwork-search-input">AniList title<input type="text" id="artwork-search-input" maxlength="160" autocomplete="off"></label>
+  <span class="muted">Leave blank to return to automatic matching.</span>
+  <span id="artwork-search-error" role="status" aria-live="polite"></span>
+  <div><button type="button" id="cancel-artwork-search">Cancel</button> <button type="submit" id="save-artwork-search">Search artwork</button></div>
+</form></dialog>
 <dialog id="episode-tags-dialog"><form id="episode-tags-form" class="episode-tags-form">
   <strong id="episode-tags-title">Edit episode tags</strong>
   <span class="muted tags-help" id="episode-tags-help">Correct the details shown for this episode. The video filename stays unchanged.</span>
@@ -1264,12 +1298,6 @@ html:not([data-theme]) .episode-row.selected {
   <label for="episode-tags-extra">Extra tags<input type="text" id="episode-tags-extra" placeholder="Optional label or tags"></label>
   <label id="episode-tags-clear-extra-wrap" class="tags-clear-toggle" for="episode-tags-clear-extra" hidden><input type="checkbox" id="episode-tags-clear-extra"> Clear shared extra tags</label>
   <div><button type="button" id="cancel-episode-tags">Cancel</button> <button type="submit">Save tags</button></div>
-</form></dialog>
-<dialog id="permanent-delete-dialog"><form id="permanent-delete-form">
-  <strong>Permanently delete files?</strong>
-  <p class="muted" id="permanent-delete-message"></p>
-  <p class="muted">This removes the video files from your computer and cannot be undone.</p>
-  <div><button type="button" id="cancel-permanent-delete">Cancel</button> <button type="button" id="confirm-permanent-delete" class="danger">Delete permanently</button></div>
 </form></dialog>
 <script src="./bridge.js"></script>
 <script>
@@ -1292,6 +1320,16 @@ const statusTabConfigs=[
 ];
 let seriesStatuses = Object.create(null);
 let seriesNameOverrides = Object.create(null);
+let artworkSearchOverrides = Object.create(null);
+let artworkSearchShow = null;
+const episodeFormatParts=[
+  {key:'uploader',label:'Release group',className:'episode-uploader'},
+  {key:'series',label:'Series',className:'episode-series'},
+  {key:'season',label:'Season',className:'episode-season'},
+  {key:'episode',label:'Episode',className:'episode-number'},
+  {key:'tags',label:'Tags',className:'episode-extra'}
+];
+let episodeFormatOrder=episodeFormatParts.map(part=>part.key);
 let renamingShow = null;
 const selectedSeries = new Set();
 let draggingSeriesTitles=[];
@@ -1325,15 +1363,99 @@ let feedbackTimer=null;
 const selectedEpisodes = new Set();
 let episodeAnchor = null;
 const covers = new Map();
+document.addEventListener('contextmenu',event=>{
+  if(event.target instanceof Element&&event.target.closest('input,textarea,select,[contenteditable="true"]'))return;
+  event.preventDefault();
+},true);
 const palette = {green:'90,220,150',yellow:'255,205,90',red:'255,110,120',blue:'112,155,255'};
 function save() {
   for (const show of library) assignments[show.title] = show.category;
   toolbarOrder=getToolbarOrder();
   return viewerApi.savePreferences( {
-    sectionOrder:sections, customSections, categoryColors, assignments, seriesStatuses, seriesNameOverrides, coverPositions, activeSection, catalogLayout:'list', toolbarOrder, sidebarWidth, sidebarExpandedWidth,
-    episodeStatuses, episodeProgress, episodeTagOverrides, fontsByPart, fontsDefaultVersion:6, selectedTheme, appStyle:'frosted-signal', coverResolution, sort:byId('sort-select').value
+    sectionOrder:sections, customSections, categoryColors, assignments, seriesStatuses, seriesNameOverrides, artworkSearchOverrides, coverPositions, activeSection, catalogLayout:'list', toolbarOrder, sidebarWidth, sidebarExpandedWidth,
+    episodeStatuses, episodeProgress, episodeTagOverrides, episodeFormatOrder, fontsByPart, fontsDefaultVersion:6, selectedTheme, appStyle:'frosted-signal', coverResolution, sort:byId('sort-select').value
   });
 }
+function normalizeEpisodeFormatOrder(order) {
+  const valid=new Set(episodeFormatParts.map(part=>part.key));
+  const normalized=Array.isArray(order)?order.filter((key,index)=>valid.has(key)&&order.indexOf(key)===index):[];
+  return [...normalized,...episodeFormatParts.map(part=>part.key).filter(key=>!normalized.includes(key))];
+}
+function episodeDetailPieces(show,ep,seriesLabel=show.title) {
+  const values={
+    uploader:ep.uploader?`[${ep.uploader}]`:'',
+    series:seriesLabel||ep.show||'',
+    season:ep.season?`S${ep.season}`:'',
+    episode:ep.episode?`Ep ${ep.episode}`:'',
+    tags:ep.rest||''
+  };
+  const labels={uploader:'Release group',series:'Series',season:'Season',episode:'Episode',tags:'Tags'};
+  return episodeFormatOrder.map(key=>{
+    const part=episodeFormatParts.find(item=>item.key===key);
+    const text=values[key];
+    return part&&text?{key,text,className:part.className,ariaLabel:`${labels[key]} ${text}`} : null;
+  }).filter(Boolean);
+}
+function renderEpisodeFormatControl() {
+  const container=byId('episode-format-order');
+  if(!container)return;
+  episodeFormatOrder=normalizeEpisodeFormatOrder(episodeFormatOrder);
+  container.replaceChildren();
+  for(const key of episodeFormatOrder) {
+    const part=episodeFormatParts.find(item=>item.key===key);
+    if(!part)continue;
+    const chip=document.createElement('div');
+    chip.className=`episode-format-chip ${part.className}`;chip.dataset.formatKey=key;chip.tabIndex=0;chip.setAttribute('role','listitem');chip.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight');
+    const grip=document.createElement('span');grip.className='episode-format-grip';grip.setAttribute('aria-hidden','true');grip.textContent='⠿';
+    const label=document.createElement('span');label.textContent=part.label;
+    chip.append(grip,label);chip.setAttribute('aria-label',`${part.label}, draggable`);chip.title='Grab the dotted handle and drag left or right';
+    chip.addEventListener('keydown',event=>{
+      const delta=event.key==='ArrowLeft'?-1:event.key==='ArrowRight'?1:0;
+      if(!delta)return;
+      event.preventDefault();
+      const index=episodeFormatOrder.indexOf(key),next=Math.max(0,Math.min(episodeFormatOrder.length-1,index+delta));
+      if(next===index)return;
+      const order=[...episodeFormatOrder];order.splice(index,1);order.splice(next,0,key);applyEpisodeFormatOrder(order);
+      container.querySelector(`[data-format-key="${key}"]`)?.focus();
+    });
+    chip.addEventListener('pointerdown',event=>{
+      if(event.button!==0)return;
+      event.preventDefault();
+      formatPointerDrag={chip,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,started:false};
+    });
+    container.append(chip);
+  }
+}
+function applyEpisodeFormatOrder(order) {
+  episodeFormatOrder=normalizeEpisodeFormatOrder(order);
+  renderEpisodeFormatControl();
+  void save();
+  if(currentShow)renderEpisodes(currentShow);
+  else if(activeSection==='Episodes')renderCatalog();
+}
+let formatPointerDrag=null;
+document.addEventListener('pointermove',event=>{
+  const drag=formatPointerDrag,container=byId('episode-format-order');
+  if(!drag||event.pointerId!==drag.pointerId)return;
+  const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;
+  if(!drag.started&&Math.hypot(dx,dy)<5)return;
+  drag.started=true;drag.chip.classList.add('dragging');event.preventDefault();
+  const hit=document.elementFromPoint(event.clientX,event.clientY)?.closest('.episode-format-chip');
+  if(!hit||hit===drag.chip||!container.contains(hit))return;
+  const rect=hit.getBoundingClientRect();
+  container.insertBefore(drag.chip,event.clientX<rect.left+rect.width/2?hit:hit.nextSibling);
+});
+document.addEventListener('pointerup',event=>{
+  if(!formatPointerDrag||event.pointerId!==formatPointerDrag.pointerId)return;
+  const drag=formatPointerDrag;formatPointerDrag=null;drag.chip.classList.remove('dragging');
+  if(drag.started)applyEpisodeFormatOrder([...byId('episode-format-order').querySelectorAll('.episode-format-chip')].map(chip=>chip.dataset.formatKey));
+});
+document.addEventListener('pointercancel',event=>{
+  if(!formatPointerDrag||event.pointerId!==formatPointerDrag.pointerId)return;
+  if(!formatPointerDrag)return;
+  const drag=formatPointerDrag;formatPointerDrag=null;drag.chip.classList.remove('dragging');renderEpisodeFormatControl();
+});
+byId('reset-episode-format').addEventListener('click',()=>applyEpisodeFormatOrder(episodeFormatParts.map(part=>part.key)));
 const defaultToolbarOrder=['rescan-btn','settings-btn','customize-toggle'];
 const sidebarViewButton=document.createElement('button');
 sidebarViewButton.type='button';sidebarViewButton.className='toolbar-icon sidebar-view-toggle';sidebarViewButton.id='sidebar-view-toggle';
@@ -1502,7 +1624,38 @@ function openSeriesRename(show) {
   byId('series-rename-dialog').showModal();
   input.focus();input.select();
 }
+function openArtworkSearch(show) {
+  artworkSearchShow=show;
+  byId('artwork-search-error').textContent='';
+  const input=byId('artwork-search-input');
+  input.value=artworkSearchOverrides[show.seriesId]||show.title;
+  byId('artwork-search-dialog').showModal();
+  input.focus();input.select();
+}
 byId('cancel-series-rename').addEventListener('click',()=>byId('series-rename-dialog').close());
+byId('cancel-artwork-search').addEventListener('click',()=>byId('artwork-search-dialog').close());
+byId('artwork-search-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!artworkSearchShow)return;
+  const show=artworkSearchShow,seriesId=show.seriesId||show.title.toLowerCase();
+  const searchTerm=byId('artwork-search-input').value.trim();
+  const folderTitle=show.episodes?.[0]?.fullPath?.split(/[\\/]/).filter(Boolean).slice(-2,-1)[0]||'';
+  const submit=byId('save-artwork-search');
+  if(searchTerm)artworkSearchOverrides[seriesId]=searchTerm;else delete artworkSearchOverrides[seriesId];
+  submit.disabled=true;submit.textContent='Searching…';
+  byId('artwork-search-error').textContent='';
+  setLibraryFeedback('Searching AniList for artwork…',0);
+  try {
+    await viewerApi.setArtworkSearch(show.title,seriesId,folderTitle,searchTerm);
+    byId('artwork-search-dialog').close();
+    setLibraryFeedback(`Artwork updated for ${show.title}`,4500);
+  } catch(error) {
+    byId('artwork-search-error').textContent=String(error?.message||error);
+    setLibraryFeedback('Artwork search did not find a match',5000);
+  } finally {
+    submit.disabled=false;submit.textContent='Search artwork';
+  }
+});
 byId('series-rename-form').addEventListener('submit',event=>{
   event.preventDefault();
   if(!renamingShow)return;
@@ -1569,18 +1722,16 @@ function showItemMenu(e,show,ep) {
   const refresh=()=>{ save(); if (ep) renderEpisodes(show); else renderCatalog(); };
   if (ep) {
     itemMenu.replaceChildren(
-      menuButton(selectedEpisodes.size>1?`Edit tags for ${selectedEpisodes.size} episodes…`:'Edit episode tags…',()=>openEpisodeTags(show,ep)),
-      menuButton('Set resume time…',()=>openEpisodeResumeTime(show,ep))
+      menuButton(selectedEpisodes.size>1?`Edit tags for ${selectedEpisodes.size} episodes`:'Edit episode tags',()=>openEpisodeTags(show,ep)),
+      menuButton('Set resume time',()=>openEpisodeResumeTime(show,ep))
     );
     const count=show.episodes.filter(item=>selectedEpisodes.has(item.fullPath)).length;
-    const remove=menuButton(count>1?'Delete selected episodes ('+count+')':'Delete episode',()=>deleteSelectedEpisodes(show));
+    const remove=menuButton(count>1?'Move selected episodes ('+count+') to Recycle Bin':'Move episode to Recycle Bin',()=>deleteSelectedEpisodes(show));
     remove.classList.add('danger');
-    const permanent=menuButton(count>1?`Delete ${count} files permanently…`:'Delete permanently…',()=>deleteSelectedEpisodes(show,true));
-    permanent.classList.add('danger');
-    itemMenu.append(remove,permanent);
+    itemMenu.append(remove);
   } else {
     const statusTargets=selectedSeries.size>1?[...selectedSeries]:[key];
-    itemMenu.replaceChildren(menuButton('Edit series name…',()=>openSeriesRename(show)),menuButton('Move artwork…',()=>openArtworkPosition(show)),makeStatusQuickPalette(statusTargets),menuButton('Clear status',()=>{for(const title of statusTargets)delete seriesStatuses[title];refresh();}));
+    itemMenu.replaceChildren(menuButton('Edit series name',()=>openSeriesRename(show)),menuButton('Fix artwork',()=>openArtworkSearch(show)),menuButton('Move artwork',()=>openArtworkPosition(show)),makeStatusQuickPalette(statusTargets),menuButton('Clear status',()=>{for(const title of statusTargets)delete seriesStatuses[title];refresh();}));
     const destinations=sections.filter(s=>s!==show.category).map(s=>menuButton(s,()=>{show.category=s; refresh();}));
     if(destinations.length) itemMenu.append(submenu('Send to',destinations));
   }
@@ -1666,14 +1817,10 @@ function renderAllEpisodes(query='') {
   for(const {show,ep} of entries) {
     const selected=selectedEpisodes.has(ep.fullPath);
     const row=document.createElement('div');row.className='episode-row all-episode-row'+(selected?' selected':'');row.tabIndex=0;row.setAttribute('role','button');row.setAttribute('aria-pressed',String(selected));row.dataset.path=ep.fullPath;
-    row.setAttribute('aria-label',[show.title,ep.season&&`Season ${ep.season}`,ep.episode&&`Episode ${ep.episode}`,ep.uploader&&`Releaser ${ep.uploader}`,ep.rest&&`Tags ${ep.rest}`].filter(Boolean).join(' '));
+    const detailPieces=episodeDetailPieces(show,ep,show.title);
+    row.setAttribute('aria-label',detailPieces.map(piece=>piece.ariaLabel).join(' '));
     const name=document.createElement('span');name.className='episode-name';
-    const add=(text,className)=>{if(!text)return;const piece=document.createElement('span');piece.className=className;piece.textContent=text;name.append(piece);};
-    add(show.title,'episode-series');
-    if(ep.season)add('S'+ep.season,'episode-season');
-    if(ep.episode)add('Ep '+ep.episode,'episode-number');
-    if(ep.uploader)add('['+ep.uploader+']','episode-uploader');
-    if(ep.rest)add(ep.rest,'episode-extra');
+    for(const detail of detailPieces) {const piece=document.createElement('span');piece.className=detail.className;piece.textContent=detail.text;name.append(piece);}
     if(!name.childNodes.length)name.textContent=ep.rawName;
     row.append(name);
     const progress=episodeProgress[ep.fullPath];
@@ -1780,7 +1927,7 @@ function renderCatalog() {
 }
 let seriesMarquee=null;
 selectionSurface.addEventListener('pointerdown',e=>{
-  if(e.button!==0||e.target.closest('.card,button,input,select,a,[role="button"]'))return;
+  if(e.button!==0||e.target.closest('.card,button,input,select,a,[role="button"],.episode-format-chip'))return;
   const episodeMode=!byId('episode-view').hidden||activeSection==='Episodes';
   const scrollView=byId('episode-view').hidden?byId('grid-view'):byId('episode-view');
   seriesMarquee={pointerId:e.pointerId,startX:e.clientX+scrollView.scrollLeft,startY:e.clientY+scrollView.scrollTop,lastX:e.clientX,lastY:e.clientY,scrollView,moved:false,ctrl:e.ctrlKey||e.metaKey,shift:e.shiftKey,initial:new Set(episodeMode?selectedEpisodes:selectedSeries),episodeMode,element:null};
@@ -2162,17 +2309,6 @@ byId('episode-tags-form').onsubmit=async event=>{
   renderCatalog();
   renderRecentSidebar();
 };
-function confirmPermanentDelete(paths) {
-  const dialog=byId('permanent-delete-dialog');
-  const name=paths.length===1?paths[0].split(/[\\/]/).pop():`${paths.length} episode files`;
-  byId('permanent-delete-message').textContent=`Permanently remove “${name}”?`;
-  return new Promise(resolve=>{
-    dialog.addEventListener('close',()=>resolve(dialog.returnValue==='delete'),{once:true});
-    dialog.showModal();
-  });
-}
-byId('cancel-permanent-delete').onclick=()=>byId('permanent-delete-dialog').close('cancel');
-byId('confirm-permanent-delete').onclick=()=>byId('permanent-delete-dialog').close('delete');
 function cycleEpisodeStatus(show,ep) {
   const key=ep.fullPath;
   const state=episodeProgress[key]?.state==='paused'?'paused':['seen','watched'].includes(episodeProgress[key]?.state)?'watched':'none';
@@ -2212,17 +2348,17 @@ function selectEpisode(show,ep,event={}) {
   }
   syncEpisodeSelection();
 }
-async function deleteSelectedEpisodes(show,permanent=false) {
+async function deleteSelectedEpisodes(show) {
   const paths=library.flatMap(item=>item.episodes.filter(ep=>selectedEpisodes.has(ep.fullPath)).map(ep=>ep.fullPath));
   if(!paths.length) return;
   try {
-    const confirmed=permanent?await confirmPermanentDelete(paths):await viewerApi.confirmDeleteEpisodes(paths);
+    const confirmed=await viewerApi.confirmDeleteEpisodes(paths);
     if(!confirmed) return;
     const removed=new Set(), errors=[];
     for(const path of paths) {
       try {
-        if(permanent){await viewerApi.permanentlyDeleteItem(path);removed.add(path);}
-        else {const result=await viewerApi.trashItem(path);if(result.success)removed.add(path);else errors.push(result.error||path);}
+        const result=await viewerApi.trashItem(path);
+        if(result.success)removed.add(path);else errors.push(result.error||path);
       } catch(error) { errors.push(error.message); }
     }
     for(const item of library)item.episodes=item.episodes.filter(ep=>!removed.has(ep.fullPath));
@@ -2232,8 +2368,8 @@ async function deleteSelectedEpisodes(show,permanent=false) {
     if(currentShow&&!currentShow.episodes.length){currentShow=null;showView('grid-view');}
     else if(currentShow)renderEpisodes(currentShow);
     await save(); renderCatalog();renderRecentSidebar();
-    if(errors.length) alert((permanent?'Some files could not be deleted.\n':'Some episodes could not be moved to the Trash.\n')+errors.join('\n'));
-  } catch(error) { alert('Could not delete episodes: '+error.message); }
+    if(errors.length) alert('Some episodes could not be moved to the Recycle Bin.\n'+errors.join('\n'));
+  } catch(error) { alert('Could not move episodes to the Recycle Bin: '+error.message); }
 }
 function renderEpisodes(show,{animatePath=null}={}) {
   const list=byId('episode-list'); list.replaceChildren();
@@ -2253,14 +2389,8 @@ function renderEpisodes(show,{animatePath=null}={}) {
     const row=document.createElement('div'); row.className='episode-row'+(ep.fullPath===animatePath?' status-cycle-enter':''); row.tabIndex=0; row.setAttribute('role','button');
     row.dataset.path=ep.fullPath;
     const name=document.createElement('span'); name.className='episode-name';
-    const pieces=[];
-    const addPiece=(text,className,space=true)=>{if(!text)return;const span=document.createElement('span');span.className=className;span.textContent=text;pieces.push({span,space});};
-    if(ep.uploader)addPiece('['+ep.uploader+']','episode-uploader');
-    addPiece(ep.show,'episode-series');
-    if(ep.season)addPiece('S'+ep.season,'episode-season');
-    if(ep.episode)addPiece('Ep '+ep.episode,'episode-number');
-    if(ep.rest)addPiece(ep.rest,'episode-extra');
-    pieces.forEach(({span,space},index)=>{if(index&&space)name.append(' ');name.append(span);});
+    const pieces=episodeDetailPieces(show,ep,show.title);
+    pieces.forEach(({text,className,ariaLabel},index)=>{if(index)name.append(' ');const span=document.createElement('span');span.className=className;span.textContent=text;span.setAttribute('aria-label',ariaLabel);name.append(span);});
     if(!pieces.length)name.textContent=ep.rawName;
     row.append(name);
     const progress=episodeProgress[ep.fullPath];
@@ -2326,7 +2456,7 @@ async function selectDirectory(fromSetup=false) {
   if(fromSetup) setupStatus.textContent='Choose a folder…';
   setLibraryFeedback('Choose a folder…',0);
   try {
-    const raw=await viewerApi.chooseAndScanDirectory();
+    const raw=await viewerApi.chooseAndScanDirectory(()=>{if(fromSetup)setupStatus.textContent='Scanning library…';});
     if(raw!==null) {
       currentShow=null;
       processLibrary(raw);
@@ -2519,10 +2649,13 @@ window.addEventListener('keydown',e=>{
     e.preventDefault();const panel=byId('composite-debug');panel.hidden=!panel.hidden;
     if(!panel.hidden)byId('title-composite-select').focus();return;
   }
-  if(e.key==='Delete'&&!e.repeat&&!byId('grid-view').hidden&&selectedSeries.size) {
+  if(e.key==='Delete'&&!e.repeat&&!typingTarget) {
+    const inEpisodeList=!byId('episode-view').hidden||activeSection==='Episodes';
+    if(inEpisodeList&&selectedEpisodes.size) {
+      e.preventDefault();void deleteSelectedEpisodes(currentShow);return;
+    }
     const activeStatus=statusTabConfigs.find(item=>item.id===activeSection);
-    const typingTarget=e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable="true"]');
-    if(activeStatus&&!typingTarget) {
+    if(!byId('grid-view').hidden&&selectedSeries.size&&activeStatus) {
       e.preventDefault();
       for(const title of selectedSeries) {
         const current=seriesStatuses[title]==='on-hold'?'paused':seriesStatuses[title];
@@ -2565,6 +2698,8 @@ window.addEventListener('DOMContentLoaded',async()=>{
     viewerApi.getRootDirectory(),viewerApi.getSelectedPlayerPath(),viewerApi.getPreferences()
   ]);
   const prefs=loadedPrefs||{};
+  episodeFormatOrder=normalizeEpisodeFormatOrder(prefs.episodeFormatOrder);
+  renderEpisodeFormatControl();
   setLibrarySource(root);
   if(root&&!showFirstRun) byId('folder-setup').hidden=true;
   else byId('folder-setup').hidden=false;
@@ -2596,6 +2731,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
   Object.assign(assignments,prefs.assignments||{});
   Object.assign(seriesStatuses,prefs.seriesStatuses||{});
   Object.assign(seriesNameOverrides,prefs.seriesNameOverrides||{});
+  Object.assign(artworkSearchOverrides,prefs.artworkSearchOverrides||{});
   let migratedStatusSections=false;
   for(const section of [...sections]) {
     const status={watching:'watching',paused:'paused',dropped:'dropped'}[section.trim().toLowerCase()];

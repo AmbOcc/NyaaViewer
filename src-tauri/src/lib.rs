@@ -415,18 +415,24 @@ fn cover_candidates(title: &str, folder_title: &str) -> Vec<String> {
     result
 }
 
-async fn get_cached_cover(inner: &Inner, title: &str, folder_title: &str, generation: u64) -> Option<String> {
-    let resolution = inner
-        .persisted
-        .lock()
-        .ok()
-        .and_then(|state| state.preferences.get("coverResolution").and_then(Value::as_str).map(str::to_string))
-        .filter(|value| value == "extraLarge")
-        .unwrap_or_else(|| "large".to_string());
+async fn get_cached_cover(inner: &Inner, series_id: &str, title: &str, folder_title: &str, generation: u64) -> Option<String> {
+    let (resolution, search_override) = inner.persisted.lock().ok().map(|state| {
+        let resolution = state.preferences.get("coverResolution")
+            .and_then(Value::as_str).filter(|value| *value == "extraLarge")
+            .unwrap_or("large").to_string();
+        let search_override = state.preferences.get("artworkSearchOverrides")
+            .and_then(|overrides| overrides.get(series_id))
+            .and_then(Value::as_str).map(str::trim).filter(|query| !query.is_empty()).map(str::to_string);
+        (resolution, search_override)
+    }).unwrap_or_else(|| ("large".to_string(), None));
     let mut hasher = Sha256::new();
     hasher.update(title.to_lowercase());
     hasher.update(":");
     hasher.update(&resolution);
+    if let Some(query) = &search_override {
+        hasher.update(":manual:");
+        hasher.update(query.to_lowercase());
+    }
     let cache_file = inner.cache_dir.join(format!("{}.jpg", hex_digest(&hasher.finalize())));
     if let Ok(bytes) = fs::read(&cache_file) {
         return Some(format!("data:image/jpeg;base64,{}", BASE64.encode(bytes)));
@@ -439,7 +445,8 @@ async fn get_cached_cover(inner: &Inner, title: &str, folder_title: &str, genera
             .expect("default artwork HTTP client should initialize")
     });
     let mut cover_url = None::<String>;
-    for candidate in cover_candidates(title, folder_title) {
+    let candidates = search_override.map(|query| vec![query]).unwrap_or_else(|| cover_candidates(title, folder_title));
+    for candidate in candidates {
         let response = match client
             .post("https://graphql.anilist.co")
             .json(&json!({ "query": ANILIST_QUERY, "variables": { "search": candidate } }))
@@ -483,7 +490,10 @@ async fn scan_directory(app: AppHandle, inner: Arc<Inner>, root: PathBuf) -> Res
         return Err("The selected folder is not available.".to_string());
     }
     let generation = inner.scan_generation.fetch_add(1, Ordering::SeqCst) + 1;
-    let shows = scan_files(&root);
+    let scan_root = root.clone();
+    let shows = tauri::async_runtime::spawn_blocking(move || scan_files(&scan_root))
+        .await
+        .map_err(|error| format!("Could not scan the library: {error}"))?;
     let semaphore = Arc::new(tokio::sync::Semaphore::new(3));
     // Keep only the data needed by background artwork work. Cloning the full
     // Show vector here also duplicated every episode/path during startup scans.
@@ -510,7 +520,7 @@ async fn scan_directory(app: AppHandle, inner: Arc<Inner>, root: PathBuf) -> Res
             if shared.scan_generation.load(Ordering::SeqCst) != generation {
                 return;
             }
-            if let Some(cover) = get_cached_cover(&shared, &title, &folder, generation).await {
+            if let Some(cover) = get_cached_cover(&shared, &series_id, &title, &folder, generation).await {
                 if shared.scan_generation.load(Ordering::SeqCst) == generation {
                     let _ = app.emit("cover-ready", json!({ "seriesId": series_id, "title": title, "cover": cover }));
                 }
@@ -518,6 +528,40 @@ async fn scan_directory(app: AppHandle, inner: Arc<Inner>, root: PathBuf) -> Res
         });
     }
     Ok(shows)
+}
+
+#[tauri::command]
+async fn set_artwork_search(
+    title: String,
+    series_id: String,
+    folder_title: String,
+    search_term: String,
+    app: AppHandle,
+    state: State<'_, Shared>,
+) -> Result<(), String> {
+    let search_term = search_term.trim().to_string();
+    {
+        let mut persisted = state.0.persisted.lock().map_err(|error| error.to_string())?;
+        if !persisted.preferences.is_object() {
+            persisted.preferences = empty_object();
+        }
+        let preferences = persisted.preferences.as_object_mut().ok_or("App preferences are unavailable.")?;
+        let overrides = preferences.entry("artworkSearchOverrides").or_insert_with(|| json!({}));
+        let overrides = overrides.as_object_mut().ok_or("Artwork search settings are invalid.")?;
+        if search_term.is_empty() {
+            overrides.remove(&series_id);
+        } else {
+            overrides.insert(series_id.clone(), Value::String(search_term));
+        }
+    }
+    save_inner(&state.0)?;
+
+    let generation = state.0.scan_generation.load(Ordering::SeqCst);
+    let cover = get_cached_cover(&state.0, &series_id, &title, &folder_title, generation)
+        .await
+        .ok_or_else(|| "AniList did not return artwork for that search. Try the series' exact AniList title.".to_string())?;
+    let _ = app.emit("cover-ready", json!({ "seriesId": series_id, "title": title, "cover": cover }));
+    Ok(())
 }
 
 fn start_watcher(app: AppHandle, inner: Arc<Inner>, root: Option<PathBuf>) {
@@ -928,6 +972,7 @@ pub fn run() {
             open_video_file,
             trash_item,
             clear_cover_cache,
+            set_artwork_search,
             get_local_fonts,
             show_first_run,
             check_for_updates,
