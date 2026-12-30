@@ -1,0 +1,16 @@
+{
+  "name": "nyaa-viewer-rust",
+  "private": true,
+  "version": "1.0.1",
+  "description": "Rust and Tauri port of Nyaa Viewer",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "dev:frontend": "vite web --host 127.0.0.1 --port 1432 --strictPort",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "vite": "^7"
+  }
+}

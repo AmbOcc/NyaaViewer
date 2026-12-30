@@ -1,0 +1,22 @@
+# Frontend and Tauri build output
+node_modules/
+src-tauri/target/
+src-tauri/gen/schemas/
+release/
+
+# Local toolchains and caches kept beside this isolated project
+.rustup/
+.cargo/
+.npm-cache/
+.agents/
+.bootstrap/
+
+# Updater signing material must never be committed
+.local-secrets/
+src-tauri/updater.key
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
